@@ -1,0 +1,69 @@
+<header class="header">
+  <div class="header__logo">
+    <img src="https://fsx1.itstep.org/api/v1/files/KI8ivg78U08nXDGDQ-O_18P1-0F49u4b" alt="Hotel Logo" />
+  </div>
+
+  <!-- Desktop Navigation -->
+  <nav class="header__nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/rooms" routerLinkActive="active">Rooms</a>
+    <a routerLink="/hotels" routerLinkActive="active">Hotels</a>
+    <a routerLink="/bookedrooms" routerLinkActive="active">Booked Rooms</a>
+  </nav>
+
+  <div class="header__actions">
+    @if (!isAuthenticated()) {
+      <button class="btn login" (click)="goToLogin()">Login</button>
+      <button class="btn register" (click)="goToRegister()">Register</button>
+    } @else {
+      <div class="user-menu">
+        <a routerLink="/profile" class="user-avatar-link">
+          @if (currentUser?.avatar) {
+            <img [src]="currentUser?.avatar" [alt]="currentUser?.firstName" class="user-avatar" />
+          } @else {
+            <div class="default-avatar">{{ getUserInitials() }}</div>
+          }
+        </a>
+        <div class="user-dropdown">
+          <a routerLink="/profile">My Profile</a>
+          <a (click)="logout()">Logout</a>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Burger Button -->
+  <button class="burger-menu" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Toggle menu" [attr.aria-expanded]="isMenuOpen">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.active]="isMenuOpen">
+    <nav class="mobile-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/rooms" routerLinkActive="active" (click)="closeMenu()">Rooms</a>
+      <a routerLink="/hotels" routerLinkActive="active" (click)="closeMenu()">Hotels</a>
+      <a routerLink="/bookedrooms" routerLinkActive="active" (click)="closeMenu()">Booked Rooms</a>
+    </nav>
+    <div class="mobile-actions">
+      @if (!isAuthenticated()) {
+        <button class="btn login" (click)="goToLogin(); closeMenu()">Login</button>
+        <button class="btn register" (click)="goToRegister(); closeMenu()">Register</button>
+      } @else {
+        <a routerLink="/profile" class="btn login" (click)="closeMenu()">
+          @if (currentUser?.avatar) {
+            <img [src]="currentUser?.avatar" [alt]="currentUser?.firstName" class="user-avatar" />
+          } @else {
+            <div class="default-avatar">{{ getUserInitials() }}</div>
+          }
+        </a>
+        <button class="btn register" (click)="logout(); closeMenu()">Logout</button>
+      }
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="menu-overlay" [class.active]="isMenuOpen" (click)="closeMenu()"></div>
+</header>
