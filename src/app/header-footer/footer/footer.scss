@@ -1,0 +1,187 @@
+.footer {
+  color: #000;
+  font-family: 'Arial', sans-serif;
+  padding: 50px 25px;
+  border-top: 2px solid #e0e6f5;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* Top section: About + Links + Services + Contact */
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.footer-about,
+.footer-links,
+.footer-services,
+.footer-contact {
+  h3, h4 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  p,
+  li span {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 8px;
+
+      a {
+        color: #333;
+        text-decoration: none;
+        transition: 0.3s;
+
+        &.active,
+        &:hover {
+          color: #1e3a8a;
+          padding-left: 3px;
+        }
+      }
+    }
+  }
+}
+
+/* Social icons */
+.footer-middle {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-middle a {
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.footer-middle img {
+  width: 32px;
+  height: 32px;
+  filter: grayscale(0.2);
+  transition: 0.3s;
+}
+
+.footer-middle a:hover {
+  transform: translateY(-3px);
+}
+
+.footer-middle a:hover img {
+  filter: grayscale(0);
+}
+
+/* Bottom section: copyright */
+.footer-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 12px;
+}
+
+/* ---------------- Responsive ---------------- */
+
+/* Tablet და მცირე დესკტოპი (4 → 2-2 სექცია) */
+@media (max-width: 992px) {
+  .footer {
+    padding: 40px 20px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr); /* 2-2 ფორმატში */
+    gap: 30px;
+    row-gap: 40px;
+  }
+
+  .footer-about,
+  .footer-links,
+  .footer-services,
+  .footer-contact {
+    text-align: left;
+  }
+
+  .footer-links ul,
+  .footer-services ul {
+    display: inline-block;
+    text-align: left;
+  }
+
+  .footer-middle {
+    gap: 14px;
+  }
+}
+
+/* Mobile (2 → 2-2 სექცია) */
+@media (max-width: 576px) {
+  .footer {
+    padding: 30px 15px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr); /* 2-2 ფორმატი შენარჩუნებულია */
+    gap: 25px;
+    text-align: center;
+  }
+
+  .footer-about,
+  .footer-links,
+  .footer-services,
+  .footer-contact {
+    text-align: center;
+  }
+
+  .footer-links ul,
+  .footer-services ul {
+    display: inline-block;
+    text-align: center;
+    width: auto;
+  }
+
+  .footer-links ul li,
+  .footer-services ul li {
+    display: block;
+  }
+
+  .footer-middle {
+    gap: 12px;
+  }
+
+  .footer-middle img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .footer-bottom {
+    font-size: 12px;
+    padding-top: 15px;
+  }
+}
+
+/* დამატებითი მობაილის ადაპტაცია ძალიან პატარა ეკრანებისთვის */
+@media (max-width: 360px) {
+  .footer {
+    padding: 25px 10px;
+  }
+
+  .footer-middle img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
